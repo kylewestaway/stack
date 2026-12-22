@@ -36,7 +36,7 @@ self.addEventListener('activate', (event) => {
 // for navigation requests so users get fresh code on next launch.
 self.addEventListener('fetch', (event) => {
   const req = event.request;
-  if (req.method !== 'GET') return;
+  if (req.method !== 'GET' || new URL(req.url).pathname === '/api/contact') return;
 
   event.respondWith(
     caches.match(req).then((cached) => {
